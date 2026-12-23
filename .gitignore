@@ -1,2 +1,5 @@
 # Backup files
 backup/
+
+# Python leftovers
+__pycache__/
