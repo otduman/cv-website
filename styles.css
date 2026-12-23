@@ -52,6 +52,12 @@ figcaption{border-top:var(--edge);padding:14px var(--pad);font-size:16px;line-he
 .when{margin:4px 0 16px;font-weight:550}
 .cell h3+p:not(.when),.cell h3+ul{margin-top:10px}
 .cell .links{margin-top:auto;padding-top:20px}
+/* a grid whose lines are the gaps showing the ink behind it */
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--ink)}
+.more .cell{background:#fff;padding:clamp(20px,2vw,28px)}
+.more .cell+.cell{border:0}
+.more .with{margin-top:12px;font-weight:650}
+.more .links{min-height:68px;align-items:center}
 .schools .cell{padding:0}
 .crest{height:148px;display:grid;place-items:center;border-bottom:var(--edge)}
 .crest svg{width:min(290px,66%);height:auto}.crest img{width:auto;height:92px}
@@ -84,6 +90,7 @@ footer{background:var(--ink);color:#fff;text-align:center;padding-block:clamp(52
 footer :focus-visible{box-shadow:none}
 
 @media(max-width:1120px){
+  .more{grid-template-columns:1fr 1fr}
   .two{grid-template-columns:1fr}
   figure,.flip figure{order:-1;border:0;border-bottom:var(--edge)}
 }
@@ -96,8 +103,10 @@ footer :focus-visible{box-shadow:none}
   .tiles li:last-child:nth-child(7){grid-column:span 2}
   .tongues{grid-template-columns:1fr 1fr}.tongues li:nth-child(3){border-left:0}.tongues li:nth-child(n+3){border-top:1px solid var(--ink)}
   .crest{height:124px}
+
   .cell+.cell{border-left:0;border-top:var(--edge)}
   .reach a+a{border-left:0;border-top:2px solid #fff}
   .reach a{padding-block:18px}
 }
 .unseen{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){.more{grid-template-columns:1fr}}
